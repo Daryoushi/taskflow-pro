@@ -1,120 +1,108 @@
-# TaskFlow Pro - اپلیکیشن مدیریت وظایف
+# TaskFlow Pro
 
-یک اپلیکیشن To Do List کامل و حرفه‌ای ساخته‌شده با Flutter
+اپلیکیشن مدیریت وظایف و برنامه ریزی روزانه با رابط کاربری فارسی و تقویم شمسی، پیاده سازی شده با Flutter.
 
----
-
-## ✨ قابلیت‌ها
-
-- ✅ **افزودن/ویرایش/حذف وظایف** با swipe gesture
-- 🎯 **اولویت‌بندی** (بالا / متوسط / پایین)
-- 🗂 **دسته‌بندی** (شخصی، کاری، خرید، سلامت، آموزش، سایر)
-- 📅 **سررسید** و نمایش وظایف معوق
-- 🔔 **یادآوری** (با تاریخ و ساعت)
-- 🔍 **جستجو** در عنوان و توضیحات
-- 🔽 **مرتب‌سازی** (تاریخ، سررسید، اولویت، الفبا)
-- 📊 **آمار پیشرفت** با progress bar
-- 🌐 **پشتیبانی کامل از RTL** و فارسی
-- 💾 **ذخیره‌سازی محلی** با SQLite
-- 🗑 **حذف گروهی** وظایف تکمیل‌شده
+این پروژه با تمرکز بر معماری لایه بندی شده، تجربه کاربری روان در زبان فارسی (RTL) و قابلیت اطمینان آفلاین توسعه داده شده است.
 
 ---
 
-## 📁 ساختار پروژه
+## دریافت فایل نصبی اندروید (APK)
 
-```
+آخرین نسخه آماده نصب برای اندروید را می‌توانید به صورت مستقیم از بخش Releases دریافت کنید:
+
+- [دانلود مستقیم TaskFlow-Pro.apk (آخرین نسخه)](https://github.com/Daryoushi/taskflow-pro/releases/latest/download/TaskFlow-Pro.apk)
+- [مشاهده تمامی نسخه ها در GitHub Releases](https://github.com/Daryoushi/taskflow-pro/releases)
+
+---
+
+## امکانات و ویژگی ها
+
+- **مدیریت کامل وظایف:** ایجاد، ویرایش، سنجاق کردن، اولویت بندی (فوری، متوسط، کم) و دسته بندی وظایف در شش گروه مجزا.
+- **زیرکارها (Subtasks):** امکان شکستن هر وظیفه به مراحل کوچک تر و پیگیری پیشرفت هر بخش به صورت مستقل.
+- **تقویم شمسی اختصاصی:** محاسبه دقیق سال های کبیسه، انتخاب تاریخ با تقویم جلالی و صفحه اختصاصی تقویم ماهانه برای مشاهده برنامه هر روز.
+- **اعلان و یادآور محلی:** زمان بندی اعلان اندروید برای وظایف دارای یادآور و لغو خودکار اعلان هنگام تکمیل یا حذف وظیفه.
+- **تعامل سریع و ایمن:** تکمیل وظیفه با کشیدن کارت، حذف همراه با امکان بازگردانی (Undo) و منوی دسترسی برای تمامی عملیات.
+- **گزارش پیشرفت و تحلیل عملکرد:** نمایش درصد بهره وری، نمودار ستونی فعالیت ۷ روز اخیر و تفکیک وضعیت بر اساس دسته بندی.
+- **پوسته روشن و تیره:** پشتیبانی کامل از حالت روشن، تیره و هماهنگی با تنظیمات سیستم با ذخیره خودکار انتخاب کاربر.
+- **ذخیره سازی محلی پایدار:** نگهداری داده ها در پایگاه داده SQLite همراه با کلید خارجی و انتقال خودکار نسخه پایگاه داده.
+
+---
+
+## معماری و ساختار پروژه
+
+پروژه از جداسازی لایه های رابط کاربری، مدیریت وضعیت و دسترسی به داده پیروی می‌کند تا خوانایی و تست پذیری کد حفظ شود:
+
+```text
 lib/
-├── main.dart                    # نقطه ورود اپ
-├── models/
-│   └── task_model.dart          # مدل داده وظیفه
-├── providers/
-│   └── task_provider.dart       # مدیریت State با Provider
-├── services/
-│   └── database_service.dart    # عملیات SQLite
-├── screens/
-│   ├── home_screen.dart         # صفحه اصلی
-│   └── add_edit_task_screen.dart # صفحه افزودن/ویرایش
-├── widgets/
-│   ├── task_card.dart           # کارت وظیفه
-│   ├── stats_card.dart          # کارت آمار
-│   └── filter_chips.dart        # فیلترها
-└── theme/
-    └── app_theme.dart           # طراحی و رنگ‌ها
+├── main.dart
+├── app.dart
+├── core/
+│   ├── theme/
+│   │   ├── app_colors.dart          # توکن های رنگی و ThemeExtension برای پوسته روشن و تیره
+│   │   └── app_theme.dart           # پیکربندی Material 3 و تایپوگرافی Vazirmatn
+│   ├── utils/
+│   │   ├── jalali_date.dart         # تبدیل و قالب بندی دقیق تاریخ شمسی
+│   │   └── persian_numbers.dart     # تبدیل ارقام به فارسی و قالب ساعت
+│   └── widgets/
+│       └── empty_state_view.dart    # نمایش وضعیت های خالی
+├── data/
+│   ├── database/
+│   │   └── app_database.dart        # راه اندازی و مهاجرت پایگاه داده SQLite
+│   ├── models/
+│   │   ├── subtask.dart             # مدل زیرکار
+│   │   └── task.dart                # مدل وظیفه، اولویت و دسته بندی
+│   ├── repositories/
+│   │   ├── task_repository.dart     # قرارداد انتزاعی مخزن داده
+│   │   └── sqlite_task_repository.dart
+│   └── services/
+│       ├── notification_service.dart # زمان بندی یادآورهای محلی اندروید
+│       └── preferences_service.dart  # ذخیره تنظیمات کاربر
+├── state/
+│   ├── task_controller.dart         # منطق برنامه، فیلتر، مرتب سازی و آمار
+│   └── theme_controller.dart        # مدیریت وضعیت پوسته
+└── features/
+    ├── shell/main_shell.dart        # ناوبری سه بخشی و دکمه اقدام اصلی
+    ├── tasks/                       # صفحه فهرست وظایف، فرم ثبت و ویرایش
+    ├── calendar/                    # صفحه تقویم ماهانه شمسی
+    └── insights/                    # صفحه گزارش عملکرد و تنظیمات
 ```
 
 ---
 
-## 🚀 راه‌اندازی پروژه
+## پیش نیازها و اجرای پروژه
 
-### پیش‌نیازها
-- Flutter SDK 3.16+
-- Android Studio / VS Code
-- JDK 17+
+### پیش نیازها
 
-### نصب
+- Flutter SDK نسخه 3.24 یا جدیدتر (تست شده روی 3.29.2)
+- JDK 17
+- Android SDK (سطح API 35)
+
+### نصب و اجرا
 
 ```bash
-# کلون پروژه
-git clone <your-repo>
-cd todo_app
-
-# دانلود فونت Vazirmatn
-# از https://github.com/rastikerdar/vazirmatn/releases
-# فایل‌های زیر را در assets/fonts/ قرار دهید:
-# - Vazirmatn-Regular.ttf
-# - Vazirmatn-Medium.ttf
-# - Vazirmatn-Bold.ttf
-
-# نصب dependencies
+git clone https://github.com/Daryoushi/taskflow-pro.git
+cd taskflow-pro
 flutter pub get
-
-# اجرا
 flutter run
 ```
 
----
+### بررسی کیفیت کد و تست ها
 
-### ۱. ساخت Keystore
 ```bash
-keytool -genkey -v -keystore ~/my-release-key.jks \
-  -keyalg RSA -keysize 2048 -validity 10000 \
-  -alias taskflow_key
+flutter analyze
+flutter test
 ```
 
-### ۲. تنظیم Signing در android/app/build.gradle
-```groovy
-android {
-    signingConfigs {
-        release {
-            storeFile file('/path/to/my-release-key.jks')
-            storePassword 'YOUR_STORE_PASSWORD'
-            keyAlias 'taskflow_key'
-            keyPassword 'YOUR_KEY_PASSWORD'
-        }
-    }
-    buildTypes {
-        release {
-            signingConfig signingConfigs.release
-        }
-    }
-}
-```
+### ساخت خروجی APK انتشار
 
-### ۳. ساخت APK نهایی
 ```bash
-# APK
 flutter build apk --release
-
-# یا AAB (توصیه‌شده برای بازار)
-flutter build appbundle --release
 ```
 
-### ۴. مسیر خروجی
-```
+فایل نهایی در مسیر زیر ایجاد می‌شود:
+
+```text
 build/app/outputs/flutter-apk/app-release.apk
-# یا
-build/app/outputs/bundle/release/app-release.aab
+```
 
----
-
-
+برای امضای نسخه انتشار با کلید شخصی، می‌توانید فایل `android/key.properties` را تعریف کنید تا پیکربندی Gradle به صورت خودکار از آن استفاده کند. در نبود این فایل، ساخت خروجی بدون خطا و با تنظیم پیش فرض انجام می‌شود.
